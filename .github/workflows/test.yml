@@ -11,3 +11,5 @@ jobs:
         with:
           node-version: 22
       - run: node tests/carbon.test.js
+      - run: npm ci
+      - run: npm run lint
