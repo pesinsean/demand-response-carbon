@@ -29,6 +29,8 @@ node tests/carbon.test.js
 
 The tests need Node.js (CI uses version 22) and no packages. To rebuild `data/regions.csv` with `prepare.py`, run `pip install pandas openpyxl` first.
 
+CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then `npm run lint`.
+
 ## Assumptions and limits
 
 - 30 hours is how long PJM called on demand response in summer 2025. Other years and programs differ.
