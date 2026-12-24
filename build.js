@@ -1,0 +1,3 @@
+// Copies data/regions.csv into carbon.js. Run: node build.js
+const fs=require('fs'),r=fs.readFileSync(__dirname+'/data/regions.csv','utf8').trim().split('\n').slice(1).map(l=>l.match(/("[^"]*"|[^,]*)(,|$)/g).slice(0,4).map(x=>x.replace(/,$/,'').replace(/"/g,''))).map(a=>[a[0],a[1],+a[2]]);
+const f=__dirname+'/carbon.js';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/(\/\/ DATA START\n)[\s\S]*?(\s*\/\/ DATA END)/,(_,a,b)=>a+'  // [eGRID region code, name, lb of CO2e per MWh from the plants that respond when demand changes]\n  const REGIONS = '+JSON.stringify(r)+';'+b));console.log(r.length,'regions');
