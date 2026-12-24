@@ -1,10 +1,14 @@
 # How much carbon does demand response save?
 
+[![Test](https://github.com/pesinsean/demand-response-carbon/actions/workflows/test.yml/badge.svg)](https://github.com/pesinsean/demand-response-carbon/actions/workflows/test.yml)
+
 Demand response pays customers to use less power when the grid is stretched. This works out how much carbon that saves in each part of the U.S.
 
 **Answer:** not much. One megawatt called for 30 hours a year in the Mid-Atlantic saves about 17 metric tons of CO2e, the same as taking four gasoline cars off the road for a year. The same megawatt is worth about $122,000 a year in PJM's capacity market. Its main value is keeping the lights on.
 
-**[Open the interactive page](https://claude.ai/artifact/UDoBfUfvEZibGozSoV3wQo)**
+**[Open the interactive page](https://pesinsean.github.io/demand-response-carbon/)**
+
+[![The demand response and carbon page: one megawatt is worth $122,000 a year and saves 17 metric tons of CO2e, about four cars' worth](docs/screenshot.png)](https://pesinsean.github.io/demand-response-carbon/)
 
 ## What's here
 
@@ -22,6 +26,8 @@ Demand response pays customers to use less power when the grid is stretched. Thi
 ```bash
 node tests/carbon.test.js
 ```
+
+The tests need Node.js (CI uses version 22) and no packages. To rebuild `data/regions.csv` with `prepare.py`, run `pip install pandas openpyxl` first.
 
 ## Assumptions and limits
 
@@ -42,3 +48,7 @@ node tests/carbon.test.js
 - Diesel engines: EIA Electric Power Annual, Table 8.2 (10,506 Btu per kWh, 2023), and EIA carbon factors
 
 The idea comes from two Duke courses Sean Pesin took, on energy systems modeling (ENV 716, fall 2025) and electricity markets (ENV 717, spring 2026). Sean and Claude built this together from public data afterward. The course assignments aren't included.
+
+## License
+
+The code, tests and web page are under the MIT license. See [LICENSE](LICENSE). `data/regions.csv` is built from public domain EPA data. The other figures are facts from the sources listed above.
