@@ -20,4 +20,7 @@ test('diesel erases the saving at 72% in the Mid-Atlantic, and is dirtier than t
 });
 test('energy used later cancels the saving, and diesel on top adds carbon', () => { close(C.saved({ later: 1 }), 0, 1e-12, 'all later'); assert(C.saved({ later: 1, diesel: 0.5 }) < 0); });
 test('savings grow in line with megawatts and hours', () => close(C.saved({ mw: 3, hours: 90 }), 9 * C.saved(), 1e-9, 'nine times'));
+test("PJM's own 2022 peak-hour rate of 1,041 lb per MWh gives 15 tons, and EPA's rate is 13% higher", () => {
+  close(30 / (1 - C.LOSS) * 1041 / C.LB_PER_TON, 14.8, 0.05, 'tons'); close(C.region('RFCE')[2] / 1041, 1.13, 0.005, 'ratio');
+});
 console.log(n + ' tests passed');
